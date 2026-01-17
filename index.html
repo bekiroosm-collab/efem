@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFEM | Geleceği İnşa Ediyoruz</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --efem-dark: #4A4947; --efem-accent: #F05A4E; --efem-bg: #FDFDFD; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--efem-bg); color: var(--efem-dark); overflow-x: hidden; width: 100%; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--efem-dark); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--efem-accent); }
+
+        .image-zoom { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .group:hover .image-zoom { transform: scale(1.1); }
+
+        .line-accent { position: relative; }
+        .line-accent::after {
+            content: ''; position: absolute; bottom: -10px; left: 0;
+            width: 50px; height: 3px; background: var(--efem-accent);
+        }
+
+        .sector-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+        .sector-item:hover {
+            background: var(--efem-accent);
+            border-color: var(--efem-accent);
+            transform: translateY(-10px);
+        }
+
+        /* MOBİL İÇİN ÖZEL "OUTLINE" TEXT EFEKTİ */
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+            color: transparent;
+        }
+        
+        /* Mobil Menü */
+        #mobile-menu { display: none; }
+        #mobile-menu.active { display: flex; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] transition-all duration-500 py-4 px-6 md:px-10 flex justify-between items-center" id="navbar">
+        <div class="text-2xl md:text-3xl font-black tracking-tighter uppercase relative z-50 transition-colors duration-300" id="brand-logo">
+            EF<span class="text-[#F05A4E]">EM</span>
+        </div>
+        
+        <div class="hidden lg:flex space-x-10 text-xs font-bold uppercase tracking-[0.2em]">
+            <a href="#kurumsal" class="hover:text-[#F05A4E] transition">Kurumsal</a>
+            <a href="#sektorler" class="hover:text-[#F05A4E] transition">Faaliyetlerimiz</a>
+            <a href="#vizyon" class="hover:text-[#F05A4E] transition">Vizyon</a>
+            <a href="#galeri" class="hover:text-[#F05A4E] transition">Projeler</a>
+            <a href="#iletisim" class="hover:text-[#F05A4E] transition">İletişim</a>
+        </div>
+
+        <a href="#iletisim" class="hidden lg:block bg-[#4A4947] text-white px-8 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#F05A4E] transition-all">İletişim</a>
+
+        <button id="menu-btn" class="lg:hidden text-2xl z-50 text-white transition-colors">☰</button>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-[#FDFDFD] flex-col justify-center items-center gap-8 text-xl font-bold uppercase tracking-widest z-40 text-black">
+            <a href="#kurumsal" class="mobile-link hover:text-[#F05A4E]">Kurumsal</a>
+            <a href="#sektorler" class="mobile-link hover:text-[#F05A4E]">Faaliyetlerimiz</a>
+            <a href="#galeri" class="mobile-link hover:text-[#F05A4E]">Projeler</a>
+            <a href="#iletisim" class="mobile-link hover:text-[#F05A4E]">İletişim</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center overflow-hidden">
+        
+        <div class="absolute inset-0 z-0 lg:hidden">
+            <img src="KİMİZ.png" class="w-full h-full object-cover" alt="Mobile Background">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 h-full flex items-center">
+            <div class="grid lg:grid-cols-2 gap-12 items-center w-full h-full lg:h-auto content-end lg:content-center pb-24 lg:pb-0">
+                
+                <div id="hero-content" class="text-left">
+                    
+                    <div class="lg:hidden block mb-6 reveal">
+                        <span class="text-[#F05A4E] font-bold tracking-[0.3em] text-[10px] uppercase mb-2 block">EFEM Group</span>
+                        
+                        <h1 class="text-5xl font-normal serif italic text-white leading-tight">
+                            GELECEĞİ
+                        </h1>
+                        <h1 class="text-5xl font-normal serif italic text-white leading-tight">
+                            İnşa Ediyoruz.
+                        </h1>
+                    </div>
+
+                    <div class="hidden lg:block reveal">
+                        <h6 class="text-[#F05A4E] font-bold tracking-[0.4em] uppercase mb-4 text-xs">SEKTÖRLERDE GÜVEN</h6>
+                        <h1 class="text-8xl font-black mb-6 leading-tight text-[#4A4947]">
+                            Geleceği <br><span class="serif italic font-light">İnşa Ediyoruz.</span>
+                        </h1>
+                    </div>
+                    
+                    <p class="text-gray-300 lg:text-gray-500 text-sm md:text-lg mb-8 max-w-md leading-relaxed reveal">
+                        EFEM İnşaat Medikal Temizlik Gıda San. ve Tic. Ltd. Şti.,
+                        global kalite standartlarıyla faaliyet gösteren,
+                        sürdürülebilirliği esas alan bir hizmet markasıdır.
+                    </p>
+                    
+                    <div class="flex flex-row gap-4 reveal">
+                        <a href="#sektorler" class="bg-white text-black lg:bg-[#4A4947] lg:text-white px-8 py-4 font-bold uppercase text-[10px] tracking-widest hover:bg-[#F05A4E] hover:text-white transition-all shadow-lg rounded lg:rounded-none">
+                            Keşfet
+                        </a>
+                        <a href="#kurumsal" class="text-white lg:text-black border-b border-white lg:border-black font-bold py-3 hover:text-[#F05A4E] hover:border-[#F05A4E] transition text-[12px] uppercase">
+                            Hakkımızda
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative reveal hidden lg:block" id="hero-img-box">
+                    <img src="LOGO.png" alt="Corporate" class="rounded-2xl shadow-2xl w-full">
+                    <div class="absolute -bottom-8 -left-8 bg-white p-10 shadow-2xl rounded-2xl">
+                        <span class="text-6xl font-black block text-[#F05A4E]">25+</span>
+                        <span class="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Yıllık Tecrübe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kurumsal" class="py-16 md:py-32 container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+            <div class="relative group overflow-hidden rounded-2xl shadow-2xl">
+                <img src="KİMİZ.png" class="image-zoom w-full h-64 md:h-[600px] object-cover" alt="Holding">
+                <div class="absolute bottom-0 right-0 bg-[#F05A4E] p-6 md:p-10 text-white translate-y-6 group-hover:translate-y-0 transition-transform">
+                    <span class="text-4xl md:text-6xl font-black">25</span>
+                    <p class="text-xs font-bold tracking-widest uppercase">Yıllık Tecrübe</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-3xl md:text-5xl font-black mb-6 md:mb-10 line-accent uppercase">BİZ KİMİZ?</h2>
+                <p class="text-gray-500 text-sm md:text-lg leading-relaxed mb-8">
+                    EFEM; inşaat, medikal, temizlik ve gıda alanlarında
+                    güvenilir hizmet anlayışıyla faaliyet gösteren
+                    çok sektörlü bir firmadır.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gray-100 flex items-center justify-center shrink-0">
+                            <span class="text-[#F05A4E] font-bold">01</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 uppercase">Sürdürülebilir Büyüme</h4>
+                            <p class="text-sm text-gray-400 italic">Yatırımlarımızda çevresel ve ekonomik dengeyi ön planda tutuyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gray-100 flex items-center justify-center shrink-0">
+                            <span class="text-[#F05A4E] font-bold">02</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 uppercase">Teknolojik İnovasyon</h4>
+                            <p class="text-sm text-gray-400 italic">Medikal ve enerji alanında en son teknolojileri Türkiye ile buluşturuyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sektorler" class="bg-[#333333] py-16 md:py-32 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 md:mb-24">
+                <h2 class="text-3xl md:text-6xl font-black mb-4 uppercase">FAALİYET <span class="text-[#F05A4E]">SAHALARIMIZ</span></h2>
+                <p class="opacity-50 tracking-[0.3em] uppercase text-xs font-bold italic">Global Çözümler, Yerel Güç</p>
+                <div class="w-20 h-1 bg-[#F05A4E] mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="sector-item p-8 md:p-10 h-[350px] md:h-[500px] flex flex-col justify-between group cursor-pointer rounded-2xl relative overflow-hidden">
+                    <span class="text-5xl font-black opacity-10 group-hover:opacity-100 absolute top-10 right-10 transition">01</span>
+                    <div class="z-10">
+                        <div class="text-4xl mb-6">⛽</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4 uppercase tracking-tight">Akaryakıt</h3>
+                        <p class="text-sm opacity-60 group-hover:opacity-100 leading-relaxed">Türkiye genelindeki dağıtım ağımızla enerjinin kesintisiz ulaşımını sağlıyoruz.</p>
+                    </div>
+                    <div class="h-1 w-0 group-hover:w-full bg-white transition-all duration-700"></div>
+                </div>
+
+                <div class="sector-item p-8 md:p-10 h-[350px] md:h-[500px] flex flex-col justify-between group cursor-pointer rounded-2xl relative overflow-hidden">
+                    <span class="text-5xl font-black opacity-10 group-hover:opacity-100 absolute top-10 right-10 transition">02</span>
+                    <div class="z-10">
+                        <div class="text-4xl mb-6">🏗️</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4 uppercase tracking-tight">İnşaat</h3>
+                        <p class="text-sm opacity-60 group-hover:opacity-100 leading-relaxed">Modern mimari ve mühendisliği birleştirerek geleceğin yapılarını inşa ediyoruz.</p>
+                    </div>
+                    <div class="h-1 w-0 group-hover:w-full bg-white transition-all duration-700"></div>
+                </div>
+
+                <div class="sector-item p-8 md:p-10 h-[350px] md:h-[500px] flex flex-col justify-between group cursor-pointer rounded-2xl relative overflow-hidden">
+                    <span class="text-5xl font-black opacity-10 group-hover:opacity-100 absolute top-10 right-10 transition">03</span>
+                    <div class="z-10">
+                        <div class="text-4xl mb-6">🩺</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4 uppercase tracking-tight">Medikal</h3>
+                        <p class="text-sm opacity-60 group-hover:opacity-100 leading-relaxed">Sağlık teknolojilerinde global standartlarda ekipman ve tıbbi sarf malzeme tedariği.</p>
+                    </div>
+                    <div class="h-1 w-0 group-hover:w-full bg-white transition-all duration-700"></div>
+                </div>
+
+                <div class="sector-item p-8 md:p-10 h-[350px] md:h-[500px] flex flex-col justify-between group cursor-pointer rounded-2xl relative overflow-hidden">
+                    <span class="text-5xl font-black opacity-10 group-hover:opacity-100 absolute top-10 right-10 transition">04</span>
+                    <div class="z-10">
+                        <div class="text-4xl mb-6">🌾</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4 uppercase tracking-tight">Gıda</h3>
+                        <p class="text-sm opacity-60 group-hover:opacity-100 leading-relaxed">Toptan gıda tedariğinde güvenli ve sürdürülebilir lojistik çözümleri sunuyoruz.</p>
+                    </div>
+                    <div class="h-1 w-0 group-hover:w-full bg-white transition-all duration-700"></div>
+                </div>
+
+                <div class="sector-item p-8 md:p-10 h-[350px] md:h-[500px] flex flex-col justify-between group cursor-pointer rounded-2xl relative overflow-hidden">
+                    <span class="text-5xl font-black opacity-10 group-hover:opacity-100 absolute top-10 right-10 transition">05</span>
+                    <div class="z-10">
+                        <div class="text-4xl mb-6">✨</div>
+                        <h3 class="text-xl md:text-2xl font-black mb-4 uppercase tracking-tight">Temizlik</h3>
+                        <p class="text-sm opacity-60 group-hover:opacity-100 leading-relaxed">Endüstriyel temizlik ürünleri ve hijyen yönetiminde profesyonel yaklaşım.</p>
+                    </div>
+                    <div class="h-1 w-0 group-hover:w-full bg-white transition-all duration-700"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vizyon" class="py-16 md:py-32 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 md:gap-20">
+            <div>
+                <span class="text-[#F05A4E] font-black uppercase tracking-widest text-xs mb-4 block">Yol Haritamız</span>
+                <h3 class="text-3xl md:text-5xl font-black mb-8 italic serif">Gelecek Vizyonumuz</h3>
+                <p class="text-gray-600 leading-[1.8] md:leading-[2] mb-10 text-sm md:text-base">
+                    EFEM İnşaat Medikal Temizlik Gıda San. ve Tic. Ltd. Şti. olarak vizyonumuz;
+                    faaliyet gösterdiğimiz tüm sektörlerde kalite, güven ve sürdürülebilirliği
+                    esas alarak, yenilikçi çözümler üreten güçlü bir hizmet markası olmaktır.
+                </p>
+                <div class="grid grid-cols-2 gap-10">
+                    <div><span class="text-4xl font-black block text-[#4A4947]">500+</span><p class="text-[10px] font-bold uppercase tracking-widest opacity-40">Çalışan</p></div>
+                    <div><span class="text-4xl font-black block text-[#4A4947]">12</span><p class="text-[10px] font-bold uppercase tracking-widest opacity-40">Grup Şirketi</p></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800" class="rounded-lg translate-y-10 lg:translate-y-20 object-cover h-64 md:h-96 shadow-xl w-full" alt="Vision 1">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800" class="rounded-lg object-cover h-64 md:h-96 shadow-xl w-full" alt="Vision 2">
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-16 md:py-32">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-black mb-12 md:mb-20 text-center uppercase tracking-tighter">PROJE <span class="text-[#F05A4E]">VİTRİNİMİZ</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden h-[350px] md:h-[500px] cursor-pointer shadow-lg rounded-xl">
+                    <img src="1.png" class="image-zoom absolute inset-0 w-full h-full object-cover" alt="Proje 1">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all p-6 md:p-10 flex flex-col justify-end">
+                        <h4 class="text-white text-xl md:text-2xl font-bold uppercase mb-2">Modern Konut Projesi</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-[350px] md:h-[500px] cursor-pointer shadow-lg rounded-xl">
+                    <img src="2.png" class="image-zoom absolute inset-0 w-full h-full object-cover" alt="Proje 2">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all p-6 md:p-10 flex flex-col justify-end">
+                        <h4 class="text-white text-xl md:text-2xl font-bold uppercase mb-2">Medikal Üretim Üssü</h4>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden h-[350px] md:h-[500px] cursor-pointer shadow-lg rounded-xl">
+                    <img src="3.png" class="image-zoom absolute inset-0 w-full h-full object-cover" alt="Proje 3">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all p-6 md:p-10 flex flex-col justify-end">
+                        <h4 class="text-white text-xl md:text-2xl font-bold uppercase mb-2">Lojistik Merkezi</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="py-16 md:py-32 bg-[#4A4947] text-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="grid lg:grid-cols-2 gap-12 md:gap-20">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-8 italic serif">Bize Ulaşın.</h2>
+                    <p class="opacity-60 leading-relaxed mb-10 text-base md:text-lg">
+                        Sektörel çözümlerimiz ve projeleriniz için global bir partner arıyorsanız, EFEM Group uzman kadrosuyla yanınızda.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center group-hover:bg-[#F05A4E] transition">📍</div>
+                            <span class="text-sm font-semibold uppercase tracking-widest opacity-80 group-hover:opacity-100 transition">TÜRKİYE</span>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center group-hover:bg-[#F05A4E] transition">📞</div>
+                            <span class="text-sm font-semibold uppercase tracking-widest opacity-80 group-hover:opacity-100 transition">+90 (555) 555 55 55</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="space-y-4 md:space-y-6">
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                        <input type="text" placeholder="İsim" class="bg-white/5 border border-white/10 p-4 w-full outline-none focus:border-[#F05A4E] transition">
+                        <input type="email" placeholder="E-Posta" class="bg-white/5 border border-white/10 p-4 w-full outline-none focus:border-[#F05A4E] transition">
+                    </div>
+                    <select class="bg-white/5 border border-white/10 p-4 w-full outline-none focus:border-[#F05A4E] transition text-gray-400">
+                        <option>İlgilendiğiniz Sektör</option>
+                        <option>İnşaat</option>
+                        <option>Akaryakıt</option>
+                        <option>Medikal</option>
+                    </select>
+                    <textarea placeholder="Mesajınız" rows="5" class="bg-white/5 border border-white/10 p-4 w-full outline-none focus:border-[#F05A4E] transition"></textarea>
+                    <button class="bg-[#F05A4E] text-white w-full py-5 font-black uppercase tracking-[0.3em] hover:bg-white hover:text-[#4A4947] transition-all">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 bg-black text-center text-white/40 text-[10px] uppercase tracking-[0.4em] flex flex-col items-center gap-4">
+        <span>EFEM Akaryakıt İnşaat Medikal Gıda Temizlik San Ve Tic .LTD ŞTİ. © 2026.</span>
+        
+        <a href="https://nevawebdesign.com.tr" target="_blank" class="opacity-50 hover:opacity-100 hover:text-[#F05A4E] transition-all duration-300">
+            Web Design: NevaWebDesign
+        </a>
+    </footer>
+    
+
+    <script>
+        // Mobil Menü Mantığı
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const logo = document.getElementById('brand-logo');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const isActive = mobileMenu.classList.contains('active');
+            menuBtn.textContent = isActive ? '✕' : '☰';
+            menuBtn.classList.toggle('text-black'); // Menü açılınca ikon siyah olsun
+            menuBtn.classList.toggle('text-white');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuBtn.textContent = '☰';
+                menuBtn.classList.add('text-white');
+                menuBtn.classList.remove('text-black');
+            });
+        });
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar Scroll ve Logo Rengi
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            const menuBtn = document.getElementById('menu-btn');
+            
+            if(window.scrollY > 50) {
+                // Scroll yapınca Navbar Beyaz Oluyor
+                nav.classList.add('bg-white', 'shadow-xl', 'py-4');
+                nav.classList.remove('py-6');
+                
+                // Mobilde menü ikonunu siyah yap ki beyaz zeminde görünsün
+                menuBtn.classList.remove('text-white');
+                menuBtn.classList.add('text-black');
+            } else {
+                // En tepedeyken Navbar Şeffaf
+                nav.classList.remove('bg-white', 'shadow-xl');
+                nav.classList.add('py-4');
+                
+                // Mobilde menü ikonu beyaz (koyu bg üstünde)
+                menuBtn.classList.remove('text-black');
+                menuBtn.classList.add('text-white');
+            }
+        };
+
+        // Reveal
+        gsap.from(".reveal", {
+            duration: 1.2,
+            y: 50,
+            opacity: 0,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        // Sektör Kartları
+        gsap.fromTo(".sector-item", 
+            { y: 100, opacity: 0 }, 
+            {
+                scrollTrigger: {
+                    trigger: "#sektorler",
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1,
+                y: 0,
+                opacity: 1,
+                stagger: 0.15,
+                ease: "power3.out"
+            }
+        );
+    </script>
+</body>
+</html>
